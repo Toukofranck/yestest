@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Client — YES AFRICA FAST FOOD</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dash-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <nav class="sidebar">
+    <div class="sb-logo">
+      <div class="s-brand">YES AFRICA</div>
+      <div class="s-role">Espace Client</div>
+    </div>
+    <div class="sb-user">
+      <img class="sb-user-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&q=80" alt="Client">
+      <div class="sb-user-name">Marie-Claire N.</div>
+      <div class="sb-user-email">client@yes.cm</div>
+    </div>
+    <div class="sb-nav">
+      <button class="sb-item on" onclick="showDash('c-home',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=40&h=40&fit=crop" alt="">
+        Tableau de bord
+      </button>
+      <button class="sb-item" onclick="showDash('c-orders',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=40&h=40&fit=crop" alt="">
+        Mes commandes
+      </button>
+      <button class="sb-item" onclick="showDash('c-track',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=40&h=40&fit=crop" alt="">
+        Suivi temps réel
+      </button>
+      <button class="sb-item" onclick="showDash('c-review',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=40&h=40&fit=crop" alt="">
+        Laisser un avis
+      </button>
+      <button class="sb-item" onclick="showDash('c-profile',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="">
+        Mon profil
+      </button>
+    </div>
+    <button class="sb-logout" onclick="window.location.href='login.html'">Déconnexion</button>
+  </nav>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="dash-main">
+
+    <!-- ── Home View ── -->
+    <div class="dash-view on" id="c-home">
+      <div class="dash-top">
+        <div><div class="dash-top-title">Bonjour Marie-Claire 👋</div><div class="dash-top-sub">Voici un aperçu de vos commandes et activités</div></div>
+        <a href="../index.html#menu" class="btn-gold" style="text-decoration:none">Nouvelle commande</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Commandes passées</div><div class="kpi-val">7</div><div class="kpi-sub">+2 ce mois</div></div>
+        <div class="kpi gold"><div class="kpi-label">Total dépensé</div><div class="kpi-val">28 500</div><div class="kpi-sub">FCFA ce mois</div></div>
+        <div class="kpi"><div class="kpi-label">Points fidélité</div><div class="kpi-val">350</div><div class="kpi-sub">13 commandes pour statut VIP</div></div>
+        <div class="kpi red"><div class="kpi-label">Commande en cours</div><div class="kpi-val">1</div><div class="kpi-sub">En route vers vous</div></div>
+      </div>
+
+      <!-- Active order -->
+      <div class="section-block">
+        <div class="block-title">Commande en cours</div>
+        <div class="order-row">
+          <img class="or-img" src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=120&h=120&fit=crop&q=80" alt="">
+          <div class="or-info">
+            <div class="or-name">Ndolé au Bœuf × 2 + Eau minérale × 1</div>
+            <div class="or-ref">Réf : YAFF-2026-0042</div>
+            <div class="or-date">Passée il y a 28 min — Livreur : Pierre K.</div>
+          </div>
+          <div>
+            <div class="or-total">7 800 FCFA</div>
+            <div class="status-badge s-route" style="margin-top:8px">En route</div>
+          </div>
+        </div>
+        <div class="order-track">
+          <div class="ot-step done"><div class="ot-dot">✓</div><div class="ot-label">Reçue</div></div>
+          <div class="ot-step done"><div class="ot-dot">✓</div><div class="ot-label">Préparation</div></div>
+          <div class="ot-step active"><div class="ot-dot">🏍️</div><div class="ot-label">En route</div></div>
+          <div class="ot-step"><div class="ot-dot"></div><div class="ot-label">Livrée</div></div>
+          <div class="ot-step"><div class="ot-dot"></div><div class="ot-label">Confirmée</div></div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn-green" style="padding:10px 22px;font-size:13px" onclick="showToast('Commande confirmée comme reçue !','gold')">Confirmer réception</button>
+          <a href="https://wa.me/237677872292?text=Bonjour%2C%20commande%20YAFF-2026-0042" target="_blank" class="btn-itinerary">Contacter le livreur</a>
+        </div>
+      </div>
+
+      <!-- Recent orders -->
+      <div class="section-block">
+        <div class="block-title">Commandes récentes</div>
+        <div class="order-row">
+          <img class="or-img" src="https://images.unsplash.com/photo-1532636875304-0c89119d9b4d?w=120&h=120&fit=crop&q=80" alt="">
+          <div class="or-info"><div class="or-name">Poulet DG × 1</div><div class="or-ref">YAFF-2026-0038</div><div class="or-date">15 Mars 2026</div></div>
+          <div><div class="or-total">4 500 FCFA</div><div class="status-badge s-conf" style="margin-top:8px">Confirmée</div></div>
+        </div>
+        <div class="order-row">
+          <img class="or-img" src="https://images.unsplash.com/photo-1529565214658-f0f58bf9c0e9?w=120&h=120&fit=crop&q=80" alt="">
+          <div class="or-info"><div class="or-name">Grillades × 2 + Jus × 2</div><div class="or-ref">YAFF-2026-0031</div><div class="or-date">10 Mars 2026</div></div>
+          <div><div class="or-total">7 600 FCFA</div><div class="status-badge s-conf" style="margin-top:8px">Confirmée</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Orders View ── -->
+    <div class="dash-view" id="c-orders">
+      <div class="dash-top"><div><div class="dash-top-title">Mes Commandes</div><div class="dash-top-sub">Historique complet</div></div></div>
+      <div class="section-block">
+        <div class="block-title">Toutes mes commandes</div>
+        <div id="client-orders-list"></div>
+      </div>
+    </div>
+
+    <!-- ── Track View ── -->
+    <div class="dash-view" id="c-track">
+      <div class="dash-top"><div><div class="dash-top-title">Suivi en Temps Réel</div><div class="dash-top-sub">Suivez vos commandes en direct</div></div></div>
+      <div class="section-block" style="max-width:640px">
+        <div class="block-title">Suivre une commande</div>
+        <div style="display:flex;gap:12px;margin-bottom:22px">
+          <input type="text" id="dashTrkInput" placeholder="YAFF-2026-XXXX" style="flex:1;padding:13px 16px;border-radius:11px;border:2px solid var(--GR);outline:none;font-family:'Roboto Mono',monospace;font-size:13.5px">
+          <button class="btn-green" style="padding:13px 22px;font-size:13.5px" onclick="simTrackDash()">Suivre</button>
+        </div>
+        <div class="track-steps" style="display:flex;background:#fff;border-radius:20px;padding:28px;box-shadow:var(--shadow)">
+          <div class="ts done" style="flex:1;text-align:center;position:relative"><div class="ts-dot" style="width:40px;height:40px;border-radius:50%;background:var(--G);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:15px;position:relative;z-index:1">✓</div><div class="ts-label" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:11px;color:var(--G)">Reçue</div></div>
+          <div class="ts done" style="flex:1;text-align:center;position:relative"><div class="ts-dot" style="width:40px;height:40px;border-radius:50%;background:var(--G);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:15px;position:relative;z-index:1">✓</div><div class="ts-label" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:11px;color:var(--G)">Préparation</div></div>
+          <div class="ts active" style="flex:1;text-align:center;position:relative"><div class="ts-dot" style="width:40px;height:40px;border-radius:50%;background:var(--GOLD);color:var(--GD);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:17px;position:relative;z-index:1;animation:pop 1.5s infinite">🏍️</div><div class="ts-label" style="font-family:'Poppins',sans-serif;font-weight:700;font-size:11px;color:var(--GOLD)">En route</div></div>
+          <div class="ts" style="flex:1;text-align:center"><div class="ts-dot" style="width:40px;height:40px;border-radius:50%;background:var(--GR);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:17px">🏠</div><div class="ts-label" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:11px;color:var(--SL)">Livrée</div></div>
+          <div class="ts" style="flex:1;text-align:center"><div class="ts-dot" style="width:40px;height:40px;border-radius:50%;background:var(--GR);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:17px">⭐</div><div class="ts-label" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:11px;color:var(--SL)">Confirmée</div></div>
+        </div>
+        <div style="margin-top:16px;padding:16px;background:var(--GL);border-radius:12px">
+          <div style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:var(--GD);margin-bottom:6px">Commande YAFF-2026-0042</div>
+          <div style="font-size:13.5px;color:var(--SL)">Livreur : <strong style="color:var(--BK)">Pierre K.</strong> — Arrivée estimée : <strong style="color:var(--G)">~12 min</strong></div>
+          <div style="font-size:13.5px;color:var(--SL);margin-top:4px">Destination : Makepe, près du carrefour Shell</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Review View ── -->
+    <div class="dash-view" id="c-review">
+      <div class="dash-top"><div><div class="dash-top-title">Laisser un Avis</div><div class="dash-top-sub">Note initiale automatique : 3/5</div></div></div>
+      <div class="section-block" style="max-width:580px">
+        <div class="block-title">Évaluer votre dernière commande</div>
+        <div style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--GL);border-radius:12px;margin-bottom:22px">
+          <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=80&h=80&fit=crop&q=80" alt="" style="width:56px;height:56px;border-radius:11px;object-fit:cover">
+          <div><div style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:var(--GD)">Ndolé au Bœuf × 2</div><div style="font-size:13px;color:var(--SL)">Commande YAFF-2026-0042</div></div>
+        </div>
+        <div class="fg">
+          <label>Votre note</label>
+          <div class="star-row" id="starRow">
+            <span class="star on" onclick="setStars(1)">★</span>
+            <span class="star on" onclick="setStars(2)">★</span>
+            <span class="star on" onclick="setStars(3)">★</span>
+            <span class="star" onclick="setStars(4)">★</span>
+            <span class="star" onclick="setStars(5)">★</span>
+          </div>
+          <div style="font-size:12px;color:var(--SL)">Note initiale : 3/5 — modifiable ci-dessus</div>
+        </div>
+        <div class="fg">
+          <label>Votre commentaire</label>
+          <textarea id="reviewText" style="width:100%;padding:12px;border-radius:11px;border:2px solid var(--GR);font-size:14px;outline:none;resize:vertical;min-height:100px" placeholder="Partagez votre expérience..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitReview()">Publier mon avis</button>
+      </div>
+    </div>
+
+    <!-- ── Profile View ── -->
+    <div class="dash-view" id="c-profile">
+      <div class="dash-top"><div><div class="dash-top-title">Mon Profil</div><div class="dash-top-sub">Gérez vos informations</div></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px">
+        <div class="section-block">
+          <div class="block-title">Informations personnelles</div>
+          <div class="fg"><label>Nom complet</label><input style="width:100%;padding:12px;border-radius:11px;border:2px solid var(--GR);outline:none;font-size:14px" value="Marie-Claire Nguetsop"></div>
+          <div class="fg"><label>Email</label><input style="width:100%;padding:12px;border-radius:11px;border:2px solid var(--GR);outline:none;font-size:14px" value="client@yes.cm"></div>
+          <div class="fg"><label>Téléphone</label><input style="width:100%;padding:12px;border-radius:11px;border:2px solid var(--GR);outline:none;font-size:14px" value="+237 677 000 111"></div>
+          <button class="btn-submit" onclick="saveProfile()">Enregistrer</button>
+        </div>
+        <div class="section-block">
+          <div class="block-title">Adresses enregistrées</div>
+          <div style="padding:14px;background:var(--GL);border-radius:12px;margin-bottom:12px">
+            <div style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:var(--GD)">Domicile</div>
+            <div style="font-size:13.5px;color:var(--SL)">Makepe, près du carrefour Shell, maison bleue</div>
+          </div>
+          <div style="padding:14px;background:var(--GL);border-radius:12px">
+            <div style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:var(--GD)">Bureau</div>
+            <div style="font-size:13.5px;color:var(--SL)">Akwa, Immeuble Nkang, 4ème étage</div>
+          </div>
+          <button class="btn-green" style="margin-top:14px;padding:11px 22px;font-size:13px" onclick="showToast('Adresse ajoutée !')">Ajouter une adresse</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="../js/data.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/client.js"></script>
+</body>
+</html>

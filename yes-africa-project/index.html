@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YES AFRICA FAST FOOD – Saveurs d'Afrique, Livrées chez vous !</title>
+<meta name="description" content="Commandez des plats africains authentiques en ligne. Livraison rapide à Douala.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/landing.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+</head>
+<body>
+
+<!-- ══════ NAVBAR ══════ -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="window.location.href='index.html'">
+    <div class="nav-logo-box">YES</div>
+    <div class="nav-brand">
+      <div class="b1">AFRICA FAST FOOD</div>
+      <div class="b2">Saveurs d'Afrique</div>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#cats">Catégories</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#hiw">Commander</a></li>
+    <li><a href="#devis">Devis</a></li>
+    <li><a href="#testi">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-cart" id="cartToggle">
+      Panier <span class="cart-n" id="cartN">0</span>
+    </button>
+    <button class="btn-login-nav" onclick="window.location.href='pages/login.html'">Connexion</button>
+    <button class="btn-cta-nav" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Commander</button>
+    <div class="hamburger" id="ham"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section id="hero">
+  <canvas id="c3d"></canvas>
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Saveurs authentiques d'Afrique</div>
+    <h1 class="hero-title">L'Afrique<span class="gold">dans votre assiette</span></h1>
+    <p class="hero-sub">Plats africains préparés avec passion, livrés chauds en moins de <strong>45 minutes</strong> à Douala et environs.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Voir le Menu</button>
+      <button class="btn-hero-sec" onclick="document.getElementById('devis').scrollIntoView({behavior:'smooth'})">Devis Cérémoniel</button>
+    </div>
+  </div>
+  <div class="hero-img rev-r">
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=90" alt="Plat africain">
+  </div>
+  <div class="hero-stats">
+    <div class="hs-item"><div class="n" data-t="500">0</div><div class="l">Plats disponibles</div></div>
+    <div class="hs-sep"></div>
+    <div class="hs-item"><div class="n" data-t="2500">0</div><div class="l">Clients satisfaits</div></div>
+    <div class="hs-sep"></div>
+    <div class="hs-item"><div class="n" data-t="45">0</div><div class="l">Min livraison</div></div>
+    <div class="hs-sep"></div>
+    <div class="hs-item"><div class="n">4.9★</div><div class="l">Note moyenne</div></div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-mouse"></div><span>Défiler</span></div>
+</section>
+
+<!-- ══════ TICKER ══════ -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <div class="tick-item"><span class="tick-dot"></span> Ndolé frais du jour !</div>
+    <div class="tick-item"><span class="tick-dot"></span> Livraison offerte dès 5 000 FCFA</div>
+    <div class="tick-item"><span class="tick-dot"></span> Poulet DG préparé à la commande</div>
+    <div class="tick-item"><span class="tick-dot"></span> Paiement MTN MoMo & Orange Money</div>
+    <div class="tick-item"><span class="tick-dot"></span> Menus cérémonies disponibles</div>
+    <div class="tick-item"><span class="tick-dot"></span> Grillades maison chaque soir</div>
+    <div class="tick-item"><span class="tick-dot"></span> Ndolé frais du jour !</div>
+    <div class="tick-item"><span class="tick-dot"></span> Livraison offerte dès 5 000 FCFA</div>
+    <div class="tick-item"><span class="tick-dot"></span> Poulet DG préparé à la commande</div>
+    <div class="tick-item"><span class="tick-dot"></span> Paiement MTN MoMo & Orange Money</div>
+    <div class="tick-item"><span class="tick-dot"></span> Menus cérémonies disponibles</div>
+    <div class="tick-item"><span class="tick-dot"></span> Grillades maison chaque soir</div>
+  </div>
+</div>
+
+<!-- ══════ CATEGORIES ══════ -->
+<section id="cats">
+  <div class="cats-hd rev">
+    <div class="sec-tag">Nos Catégories</div>
+    <h2 class="sec-title">Explorez nos <span>Saveurs</span></h2>
+    <p class="sec-sub">Des plats authentiquement africains préparés avec des ingrédients frais.</p>
+  </div>
+  <div class="cats-grid">
+    <div class="cat-card rev" style="transition-delay:.05s" onclick="filterAndScroll('africain')">
+      <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&h=300&fit=crop&q=80" alt="Plats Africains">
+      <div class="cat-overlay"><div class="cat-name">Plats Africains</div><div class="cat-count">18 plats</div></div>
+    </div>
+    <div class="cat-card rev" style="transition-delay:.1s" onclick="filterAndScroll('grillades')">
+      <img src="https://images.unsplash.com/photo-1529565214658-f0f58bf9c0e9?w=400&h=300&fit=crop&q=80" alt="Grillades">
+      <div class="cat-badge">Chaud !</div>
+      <div class="cat-overlay"><div class="cat-name">Grillades</div><div class="cat-count">12 plats</div></div>
+    </div>
+    <div class="cat-card rev" style="transition-delay:.15s" onclick="filterAndScroll('fastfood')">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop&q=80" alt="Fast Food">
+      <div class="cat-overlay"><div class="cat-name">Fast Food</div><div class="cat-count">15 plats</div></div>
+    </div>
+    <div class="cat-card rev" style="transition-delay:.2s" onclick="filterAndScroll('boissons')">
+      <img src="https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?w=400&h=300&fit=crop&q=80" alt="Boissons">
+      <div class="cat-overlay"><div class="cat-name">Boissons</div><div class="cat-count">20 boissons</div></div>
+    </div>
+    <div class="cat-card rev" style="transition-delay:.25s" onclick="filterAndScroll('desserts')">
+      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=300&fit=crop&q=80" alt="Desserts">
+      <div class="cat-overlay"><div class="cat-name">Desserts</div><div class="cat-count">10 desserts</div></div>
+    </div>
+    <div class="cat-card rev" style="transition-delay:.3s" onclick="document.getElementById('devis').scrollIntoView({behavior:'smooth'})">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop&q=80" alt="Cérémonies">
+      <div class="cat-badge">Sur Devis</div>
+      <div class="cat-overlay"><div class="cat-name">Cérémonies</div><div class="cat-count">Menus sur devis</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ MENU ══════ -->
+<section id="menu">
+  <div class="menu-hd">
+    <div><div class="sec-tag rev">Notre Menu</div><h2 class="sec-title rev">Nos <span>Best-Sellers</span></h2></div>
+    <p class="sec-sub rev" style="text-align:right">Commandez en quelques clics et régalez-vous !</p>
+  </div>
+  <div class="filters rev">
+    <button class="fbtn on" onclick="filterMenu('all',this)">Tout voir</button>
+    <button class="fbtn" onclick="filterMenu('africain',this)">Plats Africains</button>
+    <button class="fbtn" onclick="filterMenu('grillades',this)">Grillades</button>
+    <button class="fbtn" onclick="filterMenu('fastfood',this)">Fast Food</button>
+    <button class="fbtn" onclick="filterMenu('boissons',this)">Boissons</button>
+    <button class="fbtn" onclick="filterMenu('desserts',this)">Desserts</button>
+  </div>
+  <div class="menu-grid rev" id="menuGrid"></div>
+</section>
+
+<!-- ══════ HOW IT WORKS ══════ -->
+<section id="hiw">
+  <div class="hiw-inner">
+    <div class="hiw-hd rev">
+      <div class="sec-tag">Commander en 4 étapes</div>
+      <h2 class="sec-title">Simple, Rapide, <span>Délicieux</span></h2>
+      <p class="sec-sub">Votre repas livré en moins de 45 minutes.</p>
+    </div>
+    <div class="steps">
+      <div class="step rev" style="transition-delay:.05s">
+        <div class="step-n">1</div>
+        <img class="step-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&h=200&fit=crop&q=80" alt="">
+        <div class="step-title">Choisissez vos plats</div>
+        <div class="step-desc">Parcourez notre menu, composez votre panier avec vos plats africains préférés.</div>
+      </div>
+      <div class="step rev" style="transition-delay:.15s">
+        <div class="step-n">2</div>
+        <img class="step-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&h=200&fit=crop&q=80" alt="">
+        <div class="step-title">Précisez votre adresse</div>
+        <div class="step-desc">Indiquez votre localisation, quartier et repères pour une livraison précise.</div>
+      </div>
+      <div class="step rev" style="transition-delay:.25s">
+        <div class="step-n">3</div>
+        <img class="step-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=200&h=200&fit=crop&q=80" alt="">
+        <div class="step-title">Choisissez le paiement</div>
+        <div class="step-desc">Espèces à la livraison ou Mobile Money (MTN MoMo, Orange Money).</div>
+      </div>
+      <div class="step rev" style="transition-delay:.35s">
+        <div class="step-n">4</div>
+        <img class="step-img" src="https://images.unsplash.com/photo-1532636875304-0c89119d9b4d?w=200&h=200&fit=crop&q=80" alt="">
+        <div class="step-title">Recevez et savourez</div>
+        <div class="step-desc">Suivez votre commande en temps réel. Notre livreur arrive chaud et souriant.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ PROMO SPLIT ══════ -->
+<section id="promo">
+  <div class="promo-img-w rev-l">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=90" alt="Cuisine africaine">
+    <div class="promo-badge"><span class="pct">-20%</span><span class="pt">1ère commande</span></div>
+    <div class="promo-float">
+      <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=80&h=80&fit=crop&q=80" alt="">
+      <div><div class="pf-title">Plat du jour</div><div class="pf-sub">Ndolé + Miondo — 2 500 FCFA</div></div>
+    </div>
+  </div>
+  <div class="rev-r">
+    <div class="sec-tag">Notre Engagement</div>
+    <h2 class="sec-title">Qualité <span>africaine</span>,<br>service <span>moderne</span></h2>
+    <p class="sec-sub">YES AFRICA FAST FOOD marie les saveurs authentiques de la cuisine camerounaise avec la commodité du numérique.</p>
+    <div class="promo-feats">
+      <div class="pf"><div class="pf-icon"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=80&h=80&fit=crop&q=80" alt=""></div><div><div class="pf-t">Ingrédients frais et locaux</div><div class="pf-s">Approvisionnement direct auprès des producteurs camerounais</div></div></div>
+      <div class="pf"><div class="pf-icon"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=80&h=80&fit=crop&q=80" alt=""></div><div><div class="pf-t">Livraison en moins de 45 min</div><div class="pf-s">Nos livreurs connaissent Douala comme leur poche</div></div></div>
+      <div class="pf"><div class="pf-icon"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=80&h=80&fit=crop&q=80" alt=""></div><div><div class="pf-t">Hygiène irréprochable</div><div class="pf-s">Préparation dans des conditions strictes de propreté</div></div></div>
+      <div class="pf"><div class="pf-icon"><img src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=80&h=80&fit=crop&q=80" alt=""></div><div><div class="pf-t">Programme fidélité exclusif</div><div class="pf-s">Des avantages spéciaux pour nos clients réguliers (20+ commandes)</div></div></div>
+    </div>
+    <button class="btn-gold" style="margin-top:10px" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Commander maintenant</button>
+  </div>
+</section>
+
+<!-- ══════ STATS ══════ -->
+<section id="stats">
+  <div class="stats-inner">
+    <div class="stats-grid">
+      <div class="rev"><div class="st-n counter" data-t="2500">0</div><div class="st-l">Clients satisfaits</div></div>
+      <div class="rev" style="transition-delay:.1s"><div class="st-n counter" data-t="8200">0</div><div class="st-l">Commandes livrées</div></div>
+      <div class="rev" style="transition-delay:.2s"><div class="st-n counter" data-t="65">0</div><div class="st-l">Plats au menu</div></div>
+      <div class="rev" style="transition-delay:.3s"><div class="st-n">4.9★</div><div class="st-l">Note moyenne</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TRACKING ══════ -->
+<section id="track-sec">
+  <div class="track-inner">
+    <div class="sec-tag rev" style="margin:0 auto 14px">Suivi en Temps Réel</div>
+    <h2 class="sec-title rev">Où est <span>votre commande</span> ?</h2>
+    <p class="sec-sub rev" style="margin:0 auto 0">Entrez votre numéro de commande pour suivre en direct.</p>
+    <div class="track-row rev">
+      <input type="text" id="trkInput" placeholder="Ex: YAFF-2026-0042">
+      <button class="btn-green" onclick="simTrack()">Suivre</button>
+    </div>
+    <div class="track-steps rev">
+      <div class="ts done"><div class="ts-dot">✓</div><div class="ts-label">Reçue</div></div>
+      <div class="ts done"><div class="ts-dot">🔥</div><div class="ts-label">Préparation</div></div>
+      <div class="ts active"><div class="ts-dot">🏍️</div><div class="ts-label">En route</div></div>
+      <div class="ts"><div class="ts-dot">🏠</div><div class="ts-label">Livrée</div></div>
+      <div class="ts"><div class="ts-dot">⭐</div><div class="ts-label">Confirmée</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TESTIMONIALS ══════ -->
+<section id="testi">
+  <div class="testi-inner">
+    <div class="testi-hd rev">
+      <div class="sec-tag">Avis Clients</div>
+      <h2 class="sec-title">Ce que disent nos <span>clients</span></h2>
+      <p class="sec-sub">Des milliers de clients comblés à Douala et environs.</p>
+    </div>
+    <div class="testi-grid" id="testiGrid"></div>
+  </div>
+</section>
+
+<!-- ══════ DEVIS — envoi réel FormSubmit.co ══════ -->
+<section id="devis">
+  <div class="devis-grid">
+    <div class="devis-txt rev-l">
+      <div class="sec-tag">Devis Cérémoniel</div>
+      <h2 class="sec-title">Mariages, Baptêmes,<br><span>Anniversaires...</span></h2>
+      <p class="sec-sub">YES AFRICA FAST FOOD prend en charge vos événements avec des menus africains festifs pour 10 à 500 personnes.</p>
+      <div class="devis-pts">
+        <div class="dpt"><span class="dpt-dot"></span>Menus personnalisables selon vos souhaits</div>
+        <div class="dpt"><span class="dpt-dot"></span>Service traiteur complet sur site</div>
+        <div class="dpt"><span class="dpt-dot"></span>Devis gratuit sous 24 heures par email</div>
+        <div class="dpt"><span class="dpt-dot"></span>Expérience mariages, baptêmes, anniversaires</div>
+        <div class="dpt"><span class="dpt-dot"></span>+237 677 872 292 / +237 697 429 430</div>
+      </div>
+    </div>
+    <div class="devis-card rev-r">
+      <div class="dv-title">Demandez votre Devis</div>
+      <div class="dv-sub">Réponse garantie sous 24 h. Envoyé directement à <strong>francktouko04@gmail.com</strong></div>
+      <!-- FormSubmit.co — vrai envoi email -->
+      <form id="devisForm" action="https://formsubmit.co/francktouko04@gmail.com" method="POST" onsubmit="handleDevis(event)">
+        <input type="hidden" name="_subject" value="Nouvelle demande de devis — YES AFRICA FAST FOOD">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <div class="lf-success" id="devisOk">Votre demande a bien été envoyée à francktouko04@gmail.com ! Nous vous recontactons sous 24 h.</div>
+        <div class="lf-err" id="devisErr">Une erreur s'est produite. Contactez-nous sur WhatsApp.</div>
+        <div class="form-row">
+          <div class="fg"><label>Votre Nom *</label><input name="nom" type="text" placeholder="Jean Mbarga" required></div>
+          <div class="fg"><label>Téléphone *</label><input name="telephone" type="tel" placeholder="+237 6XX XXX XXX" required></div>
+        </div>
+        <div class="fg"><label>Email</label><input name="email" type="email" placeholder="votre@email.com"></div>
+        <div class="form-row">
+          <div class="fg"><label>Type d'événement *</label>
+            <select name="evenement" required>
+              <option value="">Sélectionner...</option>
+              <option>Mariage</option><option>Anniversaire</option>
+              <option>Baptême</option><option>Réunion d'entreprise</option><option>Autre</option>
+            </select>
+          </div>
+          <div class="fg"><label>Date de l'événement *</label><input name="date" type="date" required></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Nombre de personnes</label><input name="personnes" type="number" placeholder="50" min="10"></div>
+          <div class="fg"><label>Budget estimé (FCFA)</label><input name="budget" type="text" placeholder="150 000 FCFA"></div>
+        </div>
+        <div class="fg full"><label>Description de vos besoins</label>
+          <textarea name="description" placeholder="Décrivez vos plats souhaités, allergies, préférences..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="devisBtn">Envoyer la demande de devis</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CONTACT ══════ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="cinfo rev-l">
+      <div class="sec-tag">Contact & Livraison</div>
+      <h2 class="sec-title">Contactez-<span>nous</span></h2>
+      <p class="sec-sub">Disponibles 7j/7, de 08h à 22h pour vos commandes et questions.</p>
+      <div class="ccard-list">
+        <a href="https://wa.me/237677872292" class="ccard" target="_blank">
+          <img class="ccard-img" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=100&h=100&fit=crop&q=80" alt="">
+          <div><div class="ccard-label">WhatsApp — Commandes</div><div class="ccard-val">+237 677 872 292</div></div>
+        </a>
+        <a href="https://wa.me/237697429430" class="ccard" target="_blank">
+          <img class="ccard-img" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=100&h=100&fit=crop&q=80" alt="">
+          <div><div class="ccard-label">WhatsApp — Devis</div><div class="ccard-val">+237 697 429 430</div></div>
+        </a>
+        <a href="mailto:francktouko04@gmail.com" class="ccard">
+          <img class="ccard-img" src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=100&h=100&fit=crop&q=80" alt="">
+          <div><div class="ccard-label">Email Devis Cérémonies</div><div class="ccard-val">francktouko04@gmail.com</div></div>
+        </a>
+        <div class="ccard">
+          <img class="ccard-img" src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=100&h=100&fit=crop&q=80" alt="">
+          <div><div class="ccard-label">Heures de service</div><div class="ccard-val">Lun – Dim : 08h00 – 22h00</div></div>
+        </div>
+      </div>
+      <a href="https://wa.me/237677872292?text=Bonjour%20YES%20AFRICA%20FAST%20FOOD%2C%20je%20voudrais%20commander%20!" class="wa-btn" target="_blank">
+        Commander via WhatsApp
+      </a>
+    </div>
+    <div class="map-zone rev-r">
+      <div class="map-pin-box">
+        <div class="map-dot">📍</div>
+        <div class="mp-title">YES AFRICA FAST FOOD</div>
+        <div class="mp-sub">Douala, Cameroun 🇨🇲</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <div class="nav-logo" style="margin-bottom:0;cursor:pointer" onclick="window.scrollTo(0,0)">
+        <div class="nav-logo-box">YES</div>
+        <div class="nav-brand"><div class="b1">AFRICA FAST FOOD</div><div class="b2">Saveurs d'Afrique</div></div>
+      </div>
+      <p>Plateforme de commande de repas africains en ligne. Plats préparés avec amour, livrés avec rapidité à Douala.</p>
+      <div class="f-social">
+        <a href="#" class="f-soc">f</a>
+        <a href="#" class="f-soc">in</a>
+        <a href="https://wa.me/237677872292" class="f-soc" target="_blank">W</a>
+        <a href="#" class="f-soc">tt</a>
+      </div>
+    </div>
+    <div class="f-col"><h4>Navigation</h4>
+      <ul>
+        <li><a href="#cats">Catégories</a></li>
+        <li><a href="#menu">Notre Menu</a></li>
+        <li><a href="#hiw">Comment commander</a></li>
+        <li><a href="#track-sec">Suivi commande</a></li>
+        <li><a href="#devis">Devis cérémoniel</a></li>
+      </ul>
+    </div>
+    <div class="f-col"><h4>Nos Plats</h4>
+      <ul>
+        <li><a href="#menu">Ndolé</a></li>
+        <li><a href="#menu">Poulet DG</a></li>
+        <li><a href="#menu">Grillades</a></li>
+        <li><a href="#menu">Eru</a></li>
+        <li><a href="#menu">Jollof Rice</a></li>
+      </ul>
+    </div>
+    <div class="f-col"><h4>Informations</h4>
+      <ul>
+        <li><a href="#">À propos</a></li>
+        <li><a href="#">Zones de livraison</a></li>
+        <li><a href="#">Programme fidélité</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="pages/login.html">Connexion</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026 YES AFRICA FAST FOOD. Tous droits réservés. — Douala, Cameroun 🇨🇲</span>
+    <span>francktouko04@gmail.com</span>
+  </div>
+</footer>
+
+<!-- ══════ CART PANEL ══════ -->
+<div class="cart-ov" id="cartOv" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cp-hd">
+    <div class="cp-title">Mon Panier</div>
+    <button class="cp-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cp-items" id="cpItems">
+    <div class="cp-empty">
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&h=200&fit=crop&q=60" alt="">
+      <p>Votre panier est vide</p>
+    </div>
+  </div>
+  <div class="cp-foot" id="cpFoot" style="display:none">
+    <div class="cp-tot"><span class="cp-tot-l">Total</span><span class="cp-tot-n" id="cpTotal">0 FCFA</span></div>
+    <button class="btn-submit" onclick="openPay()">Passer la commande</button>
+  </div>
+</div>
+
+<!-- ══════ PAYMENT MODAL ══════ -->
+<div class="modal-ov" id="payModal">
+  <div class="modal-card">
+    <div class="modal-title">Mode de paiement</div>
+    <div class="pay-opt sel" onclick="selPay(this,'cash')">
+      <div class="pay-ico"><img src="https://images.unsplash.com/photo-1554774853-719586f82d77?w=80&h=80&fit=crop&q=80" alt="Cash"></div>
+      <div><div class="pay-label">Paiement à la livraison</div><div class="pay-sub">Réglez en espèces à la réception</div></div>
+    </div>
+    <div class="pay-opt" onclick="selPay(this,'mtn')">
+      <div class="pay-ico"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=80&h=80&fit=crop&q=80" alt="MTN"></div>
+      <div><div class="pay-label">MTN Mobile Money</div><div class="pay-sub">Paiement sécurisé via MTN MoMo</div></div>
+    </div>
+    <div class="pay-opt" onclick="selPay(this,'orange')">
+      <div class="pay-ico"><img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=80&h=80&fit=crop&q=80" alt="Orange"></div>
+      <div><div class="pay-label">Orange Money</div><div class="pay-sub">Paiement sécurisé via Orange Money</div></div>
+    </div>
+    <div class="fg" style="margin-top:16px">
+      <label>Adresse de livraison *</label>
+      <input id="delivAddr" type="text" placeholder="Quartier, repère, numéro de rue...">
+    </div>
+    <div class="modal-btns">
+      <button class="btn-submit" style="flex:1" onclick="confirmOrder()">Confirmer la commande</button>
+      <button class="btn-back" onclick="document.getElementById('payModal').classList.remove('open')">Retour</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

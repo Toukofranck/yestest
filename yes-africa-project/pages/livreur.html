@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Livreur — YES AFRICA FAST FOOD</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dash-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <nav class="sidebar livreur">
+    <div class="sb-logo">
+      <div class="s-brand">YES AFRICA</div>
+      <div class="s-role">Espace Livreur</div>
+    </div>
+    <div class="sb-user">
+      <img class="sb-user-img" src="https://images.unsplash.com/photo-1566753323558-f4e0952af115?w=80&h=80&fit=crop&q=80" alt="Livreur">
+      <div class="sb-user-name">Pierre Kamdem</div>
+      <div class="sb-user-email">livreur@yes.cm</div>
+    </div>
+    <div class="sb-nav">
+      <button class="sb-item on" onclick="showDash('l-home',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=40&h=40&fit=crop" alt="">
+        Commandes disponibles
+      </button>
+      <button class="sb-item" onclick="showDash('l-active',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=40&h=40&fit=crop" alt="">
+        Ma livraison en cours
+      </button>
+      <button class="sb-item" onclick="showDash('l-stats',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=40&h=40&fit=crop" alt="">
+        Mes statistiques
+      </button>
+      <button class="sb-item" onclick="showDash('l-history',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=40&h=40&fit=crop" alt="">
+        Historique
+      </button>
+    </div>
+    <button class="sb-logout" onclick="logout()">Déconnexion</button>
+  </nav>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="dash-main">
+
+    <!-- ── Available Orders ── -->
+    <div class="dash-view on" id="l-home">
+      <div class="dash-top">
+        <div><div class="dash-top-title">Commandes disponibles</div><div class="dash-top-sub">Prenez en charge une livraison</div></div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:10px;height:10px;border-radius:50%;background:#4caf50;animation:pop 2s infinite"></div>
+          <span style="font-size:14px;font-weight:600;color:var(--G)">En ligne</span>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Livraisons aujourd'hui</div><div class="kpi-val">4</div><div class="kpi-sub">+1 en cours</div></div>
+        <div class="kpi gold"><div class="kpi-label">Revenus du jour</div><div class="kpi-val">8 000</div><div class="kpi-sub">FCFA</div></div>
+        <div class="kpi"><div class="kpi-label">Note livreur</div><div class="kpi-val">4.9★</div><div class="kpi-sub">18 évaluations</div></div>
+        <div class="kpi"><div class="kpi-label">En attente</div><div class="kpi-val">3</div><div class="kpi-sub">Zones proches</div></div>
+      </div>
+
+      <div class="order-card">
+        <div class="oc-hd">
+          <div><div class="oc-ref">YAFF-2026-0043</div><div class="oc-client">Jean Mbarga</div></div>
+          <div class="status-badge s-prep">En attente livreur</div>
+        </div>
+        <div class="oc-addr">📍 Bonamoussadi, derrière le marché central</div>
+        <div class="oc-items">Poulet DG × 1 + Jus de Gingembre × 2</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div class="oc-total">6 100 FCFA</div>
+          <div class="oc-actions">
+            <button class="btn-take" onclick="takeOrder(this,'YAFF-2026-0043')">Prendre en charge</button>
+            <a href="https://maps.google.com/?q=Bonamoussadi+Douala+Cameroun" class="btn-itinerary" target="_blank">Voir itinéraire</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-card">
+        <div class="oc-hd">
+          <div><div class="oc-ref">YAFF-2026-0044</div><div class="oc-client">Christelle Mbeki</div></div>
+          <div class="status-badge s-prep">En attente livreur</div>
+        </div>
+        <div class="oc-addr">📍 Akwa, Immeuble Horizon, rez-de-chaussée</div>
+        <div class="oc-items">Ndolé au Bœuf × 2 + Alloco × 1 + Eau × 3</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div class="oc-total">11 300 FCFA</div>
+          <div class="oc-actions">
+            <button class="btn-take" onclick="takeOrder(this,'YAFF-2026-0044')">Prendre en charge</button>
+            <a href="https://maps.google.com/?q=Akwa+Douala+Cameroun" class="btn-itinerary" target="_blank">Voir itinéraire</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-card">
+        <div class="oc-hd">
+          <div><div class="oc-ref">YAFF-2026-0045</div><div class="oc-client">Samuel Ateba</div></div>
+          <div class="status-badge s-prep">En attente livreur</div>
+        </div>
+        <div class="oc-addr">📍 Logpom, quartier résidentiel, rue 14</div>
+        <div class="oc-items">Brochettes de Bœuf × 4 + Coca Cola × 2</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div class="oc-total">13 600 FCFA</div>
+          <div class="oc-actions">
+            <button class="btn-take" onclick="takeOrder(this,'YAFF-2026-0045')">Prendre en charge</button>
+            <a href="https://maps.google.com/?q=Logpom+Douala+Cameroun" class="btn-itinerary" target="_blank">Voir itinéraire</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Active Delivery ── -->
+    <div class="dash-view" id="l-active">
+      <div class="dash-top"><div><div class="dash-top-title">Ma livraison en cours</div><div class="dash-top-sub">YAFF-2026-0042 — Marie-Claire N.</div></div></div>
+      <div class="section-block" style="max-width:700px">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding:18px;background:var(--GL);border-radius:14px">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&q=80" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--GOLD)">
+          <div style="flex:1">
+            <div style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;color:var(--BK)">Marie-Claire Nguetsop</div>
+            <div style="font-size:13.5px;color:var(--SL)">+237 677 000 111</div>
+            <div style="font-size:13px;color:var(--SL)">📍 Makepe, près carrefour Shell, maison bleue</div>
+          </div>
+          <a href="tel:+237677000111" class="btn-green" style="padding:10px 20px;font-size:13px;text-decoration:none">Appeler</a>
+        </div>
+        <div class="block-title">Contenu de la commande</div>
+        <div style="background:#fafafa;border-radius:12px;padding:16px;margin-bottom:22px">
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--GR)"><span>Ndolé au Bœuf × 2</span><span style="font-weight:700">7 000 FCFA</span></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0"><span>Eau minérale × 1</span><span style="font-weight:700">800 FCFA</span></div>
+          <div style="display:flex;justify-content:space-between;padding:12px 0;border-top:2px solid var(--GR)"><span style="font-weight:700">Total</span><span style="font-family:Poppins,sans-serif;font-weight:800;font-size:18px;color:var(--GD)">7 800 FCFA</span></div>
+          <div style="font-size:13px;color:var(--GOLD);font-weight:600">Paiement à la livraison (espèces)</div>
+        </div>
+        <div class="block-title">Mettre à jour le statut</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+          <button class="btn-take" onclick="updateStatus('En route','green')">Marquer : En route</button>
+          <button class="btn-take" style="background:var(--GOLD);color:var(--GD)" onclick="updateStatus('Livré','gold')">Marquer : Livré</button>
+        </div>
+        <div style="border-radius:14px;overflow:hidden;height:200px;background:url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=700&q=80') center/cover;position:relative">
+          <div style="position:absolute;inset:0;background:rgba(27,94,32,.45);display:flex;align-items:center;justify-content:center">
+            <a href="https://maps.google.com/?q=Makepe+Douala+Cameroun" target="_blank" class="btn-gold" style="padding:12px 26px;font-size:14px;text-decoration:none">Ouvrir la carte / Itinéraire</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Stats ── -->
+    <div class="dash-view" id="l-stats">
+      <div class="dash-top"><div><div class="dash-top-title">Mes Statistiques</div><div class="dash-top-sub">Performance du mois de Mars 2026</div></div></div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Livraisons ce mois</div><div class="kpi-val">62</div><div class="kpi-sub">+8 vs mois dernier</div></div>
+        <div class="kpi gold"><div class="kpi-label">Revenus ce mois</div><div class="kpi-val">74 400</div><div class="kpi-sub">FCFA</div></div>
+        <div class="kpi"><div class="kpi-label">Note livreur</div><div class="kpi-val">4.9★</div><div class="kpi-sub">78 évaluations</div></div>
+        <div class="kpi"><div class="kpi-label">Zones couvertes</div><div class="kpi-val">8</div><div class="kpi-sub">Quartiers de Douala</div></div>
+      </div>
+      <div class="section-block">
+        <div class="block-title">Zones les plus desservies</div>
+        <div class="chart-bar-wrap">
+          <div class="chart-bar-row"><span class="chart-bar-label">Makepe</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:85%"></div></div><span class="chart-bar-val">18 livr.</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">Bonamoussadi</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:70%"></div></div><span class="chart-bar-val">14 livr.</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">Akwa</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:55%"></div></div><span class="chart-bar-val">11 livr.</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">Logpom</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:40%"></div></div><span class="chart-bar-val">8 livr.</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">Bassa</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:30%"></div></div><span class="chart-bar-val">6 livr.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── History ── -->
+    <div class="dash-view" id="l-history">
+      <div class="dash-top"><div><div class="dash-top-title">Historique des livraisons</div><div class="dash-top-sub">Toutes mes livraisons passées</div></div></div>
+      <div class="section-block">
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead><tr><th>Commande</th><th>Client</th><th>Zone</th><th>Montant</th><th>Statut</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr><td style="font-family:'Roboto Mono',monospace;font-size:12px">YAFF-2026-0040</td><td>Paul Nkeng</td><td>Akwa</td><td>5 200 FCFA</td><td><span class="status-badge s-conf">Livré</span></td><td>18 Mars</td></tr>
+              <tr><td style="font-family:'Roboto Mono',monospace;font-size:12px">YAFF-2026-0039</td><td>Fatou Diallo</td><td>Bonamoussadi</td><td>8 700 FCFA</td><td><span class="status-badge s-conf">Livré</span></td><td>18 Mars</td></tr>
+              <tr><td style="font-family:'Roboto Mono',monospace;font-size:12px">YAFF-2026-0035</td><td>Armelle T.</td><td>Logpom</td><td>3 500 FCFA</td><td><span class="status-badge s-conf">Livré</span></td><td>17 Mars</td></tr>
+              <tr><td style="font-family:'Roboto Mono',monospace;font-size:12px">YAFF-2026-0033</td><td>Bernard F.</td><td>Makepe</td><td>12 000 FCFA</td><td><span class="status-badge s-conf">Livré</span></td><td>17 Mars</td></tr>
+              <tr><td style="font-family:'Roboto Mono',monospace;font-size:12px">YAFF-2026-0029</td><td>Marlène K.</td><td>Bassa</td><td>4 800 FCFA</td><td><span class="status-badge s-conf">Livré</span></td><td>16 Mars</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="../js/data.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/livreur.js"></script>
+</body>
+</html>

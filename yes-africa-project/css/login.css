@@ -1,0 +1,73 @@
+/* ══════════════════════════════════════════════════════
+   YES AFRICA FAST FOOD — Login Page Styles
+══════════════════════════════════════════════════════ */
+body.login-page { min-height:100vh; margin:0; }
+
+.login-wrap { display:grid; grid-template-columns:1fr 1fr; min-height:100vh; }
+
+.login-left {
+  background:url('https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=900&q=85') center/cover;
+  position:relative; display:flex; align-items:flex-end; padding:50px;
+}
+.login-left::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to top,rgba(27,94,32,.95) 0%,rgba(46,125,50,.6) 60%,transparent 100%);
+}
+.ll-content { position:relative; z-index:2; color:#fff; }
+.ll-logo { display:flex; align-items:center; gap:12px; margin-bottom:30px; }
+.ll-logo .lbox {
+  width:52px; height:52px; border-radius:13px;
+  background:linear-gradient(135deg,var(--GOLD),var(--GOLD2));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Poppins',sans-serif; font-weight:900; font-size:18px; color:#fff;
+}
+.ll-logo .lb { font-family:'Poppins',sans-serif; font-weight:800; font-size:16px; }
+.ll-logo .ls { font-size:11px; color:var(--GOLD); font-style:italic; }
+.ll-title { font-family:'Poppins',sans-serif; font-weight:800; font-size:34px; line-height:1.1; margin-bottom:12px; }
+.ll-sub { color:rgba(255,255,255,.75); font-size:15px; line-height:1.6; margin-bottom:24px; }
+.ll-badges { display:flex; flex-direction:column; gap:10px; }
+.ll-badge { display:flex; align-items:center; gap:10px; color:rgba(255,255,255,.85); font-size:14px; }
+.ll-badge-dot { width:7px; height:7px; border-radius:50%; background:var(--GOLD); flex-shrink:0; }
+
+.login-right {
+  background:#fff; display:flex; align-items:center; justify-content:center;
+  padding:60px 10%;
+}
+.login-form-w { width:100%; max-width:420px; }
+.lf-title { font-family:'Poppins',sans-serif; font-weight:800; font-size:26px; color:var(--GD); margin-bottom:6px; }
+.lf-sub { color:var(--SL); font-size:14px; margin-bottom:30px; }
+
+.role-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:28px; }
+.role-tab {
+  border:2px solid var(--GR); border-radius:13px;
+  padding:14px 10px; text-align:center; cursor:pointer; transition:all .3s;
+}
+.role-tab:hover, .role-tab.sel { border-color:var(--G); background:var(--GL); }
+.rt-img { width:42px; height:42px; border-radius:50%; object-fit:cover; margin:0 auto 8px; }
+.rt-label { font-family:'Poppins',sans-serif; font-weight:700; font-size:12px; color:var(--GD); }
+.rt-hint { font-size:11px; color:var(--SL); }
+
+.demo-creds {
+  background:var(--GL); border-radius:12px; padding:14px 16px;
+  margin-bottom:22px; font-size:13px; color:var(--SL); line-height:1.7;
+}
+.demo-creds strong { color:var(--GD); font-family:'Roboto Mono',monospace; }
+
+.divider { display:flex; align-items:center; gap:12px; margin:20px 0; color:var(--SL); font-size:13px; }
+.divider::before, .divider::after { content:''; flex:1; height:1px; background:var(--GR); }
+
+.btn-wa-login {
+  width:100%; padding:13px; border-radius:13px;
+  background:#25D366; color:#fff;
+  font-family:'Poppins',sans-serif; font-weight:700; font-size:14.5px;
+  display:flex; align-items:center; justify-content:center; gap:9px; transition:all .3s;
+}
+.btn-wa-login:hover { background:#1ebe57; }
+.lf-footer { text-align:center; margin-top:20px; font-size:13.5px; color:var(--SL); }
+.lf-footer a { color:var(--G); font-weight:700; }
+
+@media(max-width:900px){
+  .login-wrap { grid-template-columns:1fr; }
+  .login-left { display:none; }
+  .login-right { padding:40px 8%; }
+}

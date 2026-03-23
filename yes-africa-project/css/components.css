@@ -1,0 +1,253 @@
+/* ══════════════════════════════════════════════════════
+   YES AFRICA FAST FOOD — Components Partagés
+══════════════════════════════════════════════════════ */
+
+/* ── Navbar ───────────────────────────────────────── */
+#navbar {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 5%; height:76px;
+  transition:all .4s var(--ease);
+}
+#navbar.scrolled {
+  background:rgba(27,94,32,.97);
+  box-shadow:0 4px 30px rgba(0,0,0,.25);
+  height:64px;
+}
+#navbar.dark { background:var(--GD); height:64px; }
+
+.nav-logo { display:flex; align-items:center; gap:12px; cursor:pointer; }
+.nav-logo-box {
+  width:46px; height:46px; border-radius:11px;
+  background:linear-gradient(135deg,var(--GOLD),var(--GOLD2));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Poppins',sans-serif; font-weight:900; font-size:15px;
+  color:var(--W); box-shadow:0 4px 14px rgba(249,168,37,.4);
+  overflow:hidden; position:relative;
+}
+.nav-logo-box::after {
+  content:''; position:absolute; inset:-2px;
+  background:linear-gradient(135deg,transparent,rgba(255,255,255,.25),transparent);
+  animation:shine 2.5s infinite;
+}
+.nav-brand { line-height:1.1; }
+.nav-brand .b1 { font-family:'Poppins',sans-serif; font-weight:800; font-size:14px; color:#fff; letter-spacing:.3px; }
+.nav-brand .b2 { font-size:10px; color:var(--GOLD); font-style:italic; letter-spacing:1px; }
+
+.nav-links { display:flex; align-items:center; gap:28px; list-style:none; }
+.nav-links a {
+  color:rgba(255,255,255,.88);
+  font-family:'Poppins',sans-serif; font-weight:600; font-size:12.5px;
+  letter-spacing:.4px; text-transform:uppercase;
+  position:relative; padding-bottom:3px; transition:color .3s;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:0; left:0;
+  width:0; height:2px; background:var(--GOLD); border-radius:2px;
+  transition:width .3s var(--ease);
+}
+.nav-links a:hover { color:var(--GOLD); }
+.nav-links a:hover::after { width:100%; }
+
+.nav-right { display:flex; align-items:center; gap:12px; }
+
+.btn-cart {
+  position:relative; background:rgba(255,255,255,.12);
+  border:1.5px solid rgba(255,255,255,.35); color:#fff;
+  padding:8px 18px; border-radius:50px;
+  font-family:'Poppins',sans-serif; font-weight:600; font-size:12.5px;
+  transition:all .3s;
+}
+.btn-cart:hover { background:var(--GOLD); border-color:var(--GOLD); color:var(--GD); }
+.cart-n {
+  position:absolute; top:-7px; right:-7px;
+  background:#e53935; color:#fff;
+  width:20px; height:20px; border-radius:50%;
+  font-size:10px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  animation:pop 2s infinite;
+}
+.btn-cta-nav {
+  background:linear-gradient(135deg,var(--GOLD),var(--GOLD2));
+  color:var(--GD); padding:9px 22px; border-radius:50px;
+  font-family:'Poppins',sans-serif; font-weight:700; font-size:12.5px;
+  box-shadow:0 4px 14px rgba(249,168,37,.35); transition:all .3s;
+}
+.btn-cta-nav:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(249,168,37,.5); }
+
+.btn-login-nav {
+  background:transparent; border:1.5px solid rgba(255,255,255,.4);
+  color:#fff; padding:9px 18px; border-radius:50px;
+  font-family:'Poppins',sans-serif; font-weight:600; font-size:12.5px;
+  transition:all .3s;
+}
+.btn-login-nav:hover { background:rgba(255,255,255,.1); }
+
+.hamburger { display:none; flex-direction:column; gap:5px; }
+.hamburger span { width:24px; height:2px; background:#fff; border-radius:2px; transition:all .3s; }
+
+/* ── Cart Panel ───────────────────────────────────── */
+.cart-ov {
+  position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:2000;
+  opacity:0; pointer-events:none; transition:opacity .4s;
+}
+.cart-ov.open { opacity:1; pointer-events:all; }
+
+.cart-panel {
+  position:fixed; top:0; right:-430px; bottom:0; width:430px; max-width:100vw;
+  background:#fff; z-index:2001;
+  display:flex; flex-direction:column;
+  transition:right .4s var(--ease);
+  box-shadow:-20px 0 60px rgba(0,0,0,.18);
+}
+.cart-panel.open { right:0; }
+
+.cp-hd {
+  padding:22px; border-bottom:1px solid var(--GR);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.cp-title { font-family:'Poppins',sans-serif; font-weight:800; font-size:19px; color:var(--GD); }
+.cp-close {
+  width:34px; height:34px; border-radius:50%; background:var(--GR);
+  display:flex; align-items:center; justify-content:center;
+  font-size:17px; color:var(--SL); transition:all .3s;
+}
+.cp-close:hover { background:var(--G); color:#fff; }
+
+.cp-items { flex:1; overflow-y:auto; padding:18px; }
+.ci { display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--GR); align-items:center; }
+.ci img { width:62px; height:62px; border-radius:11px; object-fit:cover; flex-shrink:0; }
+.ci-name { font-family:'Poppins',sans-serif; font-weight:700; font-size:14px; color:var(--BK); }
+.ci-price { font-family:'Poppins',sans-serif; font-weight:700; font-size:14.5px; color:var(--GD); }
+.qty-row { display:flex; align-items:center; gap:8px; margin-top:7px; }
+.qbtn {
+  width:26px; height:26px; border-radius:7px;
+  border:1px solid var(--GR); background:#fff; font-size:15px;
+  display:flex; align-items:center; justify-content:center; transition:all .2s;
+}
+.qbtn:hover { background:var(--G); color:#fff; border-color:var(--G); }
+.qn { font-family:'Poppins',sans-serif; font-weight:700; font-size:14px; min-width:18px; text-align:center; }
+
+.cp-foot { padding:18px; border-top:2px solid var(--GR); }
+.cp-tot { display:flex; justify-content:space-between; margin-bottom:14px; }
+.cp-tot-l { font-family:'Poppins',sans-serif; font-weight:600; color:var(--SL); }
+.cp-tot-n { font-family:'Poppins',sans-serif; font-weight:800; font-size:21px; color:var(--GD); }
+.cp-empty { text-align:center; padding:50px 18px; color:var(--SL); }
+.cp-empty img { width:100px; margin:0 auto 16px; opacity:.4; }
+.cp-empty p { font-family:'Poppins',sans-serif; font-weight:600; font-size:16px; }
+
+/* ── Payment Modal ────────────────────────────────── */
+.modal-ov {
+  position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:3000;
+  display:none; align-items:center; justify-content:center; padding:20px;
+}
+.modal-ov.open { display:flex; }
+.modal-card {
+  background:#fff; border-radius:26px; padding:38px;
+  max-width:460px; width:100%; max-height:90vh; overflow-y:auto;
+  animation:mIn .4s var(--ease);
+}
+.modal-title { font-family:'Poppins',sans-serif; font-weight:800; font-size:21px; color:var(--GD); margin-bottom:22px; }
+
+.pay-opt {
+  display:flex; align-items:center; gap:14px;
+  padding:16px 18px; border-radius:13px;
+  border:2px solid var(--GR); cursor:pointer; margin-bottom:12px; transition:all .3s;
+}
+.pay-opt:hover, .pay-opt.sel { border-color:var(--G); background:var(--GL); }
+.pay-ico { width:46px; height:46px; border-radius:11px; overflow:hidden; flex-shrink:0; }
+.pay-ico img { width:100%; height:100%; object-fit:cover; }
+.pay-label { font-family:'Poppins',sans-serif; font-weight:700; font-size:14.5px; color:var(--GD); }
+.pay-sub { font-size:12px; color:var(--SL); }
+
+.modal-btns { display:flex; gap:11px; margin-top:6px; }
+.btn-back {
+  padding:14px 20px; border-radius:13px;
+  border:2px solid var(--GR); background:#fff;
+  font-family:'Poppins',sans-serif; font-weight:600; color:var(--SL); transition:all .3s;
+}
+.btn-back:hover { border-color:var(--SL); }
+
+/* ── Form shared ──────────────────────────────────── */
+.fg { margin-bottom:16px; }
+.fg.full { grid-column:1 / -1; }
+.fg label {
+  display:block; font-family:'Poppins',sans-serif; font-weight:600;
+  font-size:11.5px; color:var(--GD); margin-bottom:6px;
+  text-transform:uppercase; letter-spacing:.5px;
+}
+.fg input, .fg select, .fg textarea {
+  width:100%; padding:12px 15px; border-radius:11px;
+  border:2px solid var(--GR); background:#fff;
+  font-size:14px; color:var(--BK); outline:none; transition:all .3s;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color:var(--G); box-shadow:0 0 0 3px rgba(46,125,50,.1);
+}
+.fg textarea { resize:vertical; min-height:90px; }
+
+.btn-submit {
+  width:100%; padding:15px; border-radius:13px;
+  background:linear-gradient(135deg,var(--G),var(--GD));
+  color:#fff; font-family:'Poppins',sans-serif; font-weight:700; font-size:15px;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  transition:all .3s; box-shadow:var(--shadow);
+}
+.btn-submit:hover { transform:translateY(-3px); box-shadow:0 20px 50px rgba(46,125,50,.4); }
+
+.lf-err {
+  background:#fdecea; border:1px solid #ef9a9a;
+  color:#c62828; padding:12px 15px; border-radius:11px;
+  font-size:13.5px; margin-bottom:16px; display:none;
+}
+.lf-err.show { display:block; }
+.lf-success {
+  background:var(--GL); border:1px solid #a5d6a7;
+  color:var(--GD); padding:12px 15px; border-radius:11px;
+  font-size:13.5px; margin-bottom:16px; display:none; text-align:center;
+}
+.lf-success.show { display:block; }
+
+/* ── Ticker ───────────────────────────────────────── */
+.ticker-wrap { background:var(--GOLD); padding:13px 0; overflow:hidden; position:relative; z-index:5; }
+.ticker-inner { display:flex; gap:56px; animation:tick 28s linear infinite; white-space:nowrap; }
+.tick-item {
+  font-family:'Poppins',sans-serif; font-weight:700; font-size:13px;
+  color:var(--GD); text-transform:uppercase; letter-spacing:.8px;
+  display:flex; align-items:center; gap:10px;
+}
+.tick-dot { width:6px; height:6px; border-radius:50%; background:var(--GD); opacity:.4; }
+
+/* ── WhatsApp Button ──────────────────────────────── */
+.wa-btn {
+  display:inline-flex; align-items:center; gap:11px;
+  background:#25D366; color:#fff;
+  padding:15px 28px; border-radius:50px;
+  font-family:'Poppins',sans-serif; font-weight:700; font-size:15px;
+  box-shadow:0 8px 24px rgba(37,211,102,.35); transition:all .3s;
+}
+.wa-btn:hover { transform:translateY(-3px); box-shadow:0 15px 40px rgba(37,211,102,.5); }
+
+/* ── Status Badges ────────────────────────────────── */
+.status-badge {
+  padding:4px 12px; border-radius:20px;
+  font-family:'Poppins',sans-serif; font-weight:700; font-size:11px;
+  text-transform:uppercase; letter-spacing:.4px; white-space:nowrap;
+}
+.s-prep { background:#fff8e1; color:#f57f17; }
+.s-route { background:#e8f5e9; color:#2e7d32; }
+.s-live  { background:#e3f2fd; color:#1565c0; }
+.s-done  { background:#f3e5f5; color:#6a1b9a; }
+.s-conf  { background:#e8f5e9; color:var(--GD); font-weight:800; }
+
+/* ── Responsive Navbar ────────────────────────────── */
+@media(max-width:768px){
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .nav-links.open {
+    display:flex; flex-direction:column;
+    position:fixed; inset:0; background:var(--GD);
+    padding:90px 5% 40px; gap:22px; z-index:899;
+  }
+  .nav-links.open a { font-size:22px; }
+}

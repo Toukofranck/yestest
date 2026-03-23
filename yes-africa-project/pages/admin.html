@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Back-Office Admin — YES AFRICA FAST FOOD</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="dash-layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <nav class="sidebar admin">
+    <div class="sb-logo">
+      <div class="s-brand">YES AFRICA</div>
+      <div class="s-role" style="color:var(--GOLD)">Back-Office Admin</div>
+    </div>
+    <div class="sb-user">
+      <img class="sb-user-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop&q=80" alt="Admin">
+      <div class="sb-user-name">Franck Touko</div>
+      <div class="sb-user-email">admin@yes.cm</div>
+    </div>
+    <div class="sb-nav">
+      <button class="sb-item on" onclick="showDash('a-home',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=40&h=40&fit=crop" alt="">
+        Vue d'ensemble
+      </button>
+      <button class="sb-item" onclick="showDash('a-orders',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=40&h=40&fit=crop" alt="">
+        Commandes
+      </button>
+      <button class="sb-item" onclick="showDash('a-menu',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=40&h=40&fit=crop" alt="">
+        Gestion Menu
+      </button>
+      <button class="sb-item" onclick="showDash('a-users',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop" alt="">
+        Utilisateurs
+      </button>
+      <button class="sb-item" onclick="showDash('a-comments',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=40&h=40&fit=crop" alt="">
+        Commentaires
+      </button>
+      <button class="sb-item" onclick="showDash('a-stock',this)">
+        <img class="sb-item-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=40&h=40&fit=crop" alt="">
+        Stock
+      </button>
+    </div>
+    <button class="sb-logout" onclick="logout()">Déconnexion</button>
+  </nav>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="dash-main">
+
+    <!-- ── Overview ── -->
+    <div class="dash-view on" id="a-home">
+      <div class="dash-top">
+        <div><div class="dash-top-title">Tableau de Bord</div><div class="dash-top-sub">Vue d'ensemble — Mars 2026</div></div>
+        <a href="../index.html" class="btn-gold" style="text-decoration:none">Voir le site</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Chiffre d'affaires (mois)</div><div class="kpi-val">1 240 000</div><div class="kpi-sub">FCFA +18% vs Fév</div></div>
+        <div class="kpi gold"><div class="kpi-label">Commandes ce mois</div><div class="kpi-val">312</div><div class="kpi-sub">+42 vs Fév</div></div>
+        <div class="kpi"><div class="kpi-label">Clients actifs</div><div class="kpi-val">248</div><div class="kpi-sub">dont 12 VIP</div></div>
+        <div class="kpi red"><div class="kpi-label">En cours maintenant</div><div class="kpi-val">7</div><div class="kpi-sub">4 préparation, 3 en route</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div class="section-block">
+          <div class="block-title">Plats les plus commandés</div>
+          <div class="chart-bar-wrap">
+            <div class="chart-bar-row"><span class="chart-bar-label">Ndolé au Bœuf</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:90%"></div></div><span class="chart-bar-val">148 cdes</span></div>
+            <div class="chart-bar-row"><span class="chart-bar-label">Poulet DG</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:72%"></div></div><span class="chart-bar-val">118 cdes</span></div>
+            <div class="chart-bar-row"><span class="chart-bar-label">Grillades Porc</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:55%"></div></div><span class="chart-bar-val">90 cdes</span></div>
+            <div class="chart-bar-row"><span class="chart-bar-label">Jollof Rice</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:40%"></div></div><span class="chart-bar-val">66 cdes</span></div>
+            <div class="chart-bar-row"><span class="chart-bar-label">Alloco Poisson</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:28%"></div></div><span class="chart-bar-val">46 cdes</span></div>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="block-title">Clients fidèles VIP (20+ commandes)</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(135deg,var(--GL),#fff);border-radius:12px;border-left:3px solid var(--GOLD)">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&q=80" style="width:40px;height:40px;border-radius:50%;object-fit:cover" alt="">
+              <div style="flex:1"><div style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px">Marie-Claire N.</div><div style="font-size:12px;color:var(--SL)">27 commandes</div></div>
+              <span class="status-badge" style="background:linear-gradient(135deg,var(--GOLD),var(--GOLD2));color:var(--GD)">VIP</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(135deg,var(--GL),#fff);border-radius:12px;border-left:3px solid var(--GOLD)">
+              <img src="https://images.unsplash.com/photo-1566753323558-f4e0952af115?w=60&h=60&fit=crop&q=80" style="width:40px;height:40px;border-radius:50%;object-fit:cover" alt="">
+              <div style="flex:1"><div style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px">Samuel Ateba</div><div style="font-size:12px;color:var(--SL)">23 commandes</div></div>
+              <span class="status-badge" style="background:linear-gradient(135deg,var(--GOLD),var(--GOLD2));color:var(--GD)">VIP</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(135deg,var(--GL),#fff);border-radius:12px;border-left:3px solid var(--GOLD)">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=60&h=60&fit=crop&q=80" style="width:40px;height:40px;border-radius:50%;object-fit:cover" alt="">
+              <div style="flex:1"><div style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px">Patrick Kameni</div><div style="font-size:12px;color:var(--SL)">21 commandes</div></div>
+              <span class="status-badge" style="background:linear-gradient(135deg,var(--GOLD),var(--GOLD2));color:var(--GD)">VIP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Orders ── -->
+    <div class="dash-view" id="a-orders">
+      <div class="dash-top"><div><div class="dash-top-title">Toutes les Commandes</div><div class="dash-top-sub">Gérez et suivez les commandes</div></div></div>
+      <div class="section-block">
+        <div class="dash-tabs">
+          <div class="dash-tab on"  onclick="filterAdmin('all',this)">Toutes (312)</div>
+          <div class="dash-tab"     onclick="filterAdmin('prep',this)">Préparation (4)</div>
+          <div class="dash-tab"     onclick="filterAdmin('route',this)">En route (3)</div>
+          <div class="dash-tab"     onclick="filterAdmin('done',this)">Livrées (305)</div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead><tr><th>Référence</th><th>Client</th><th>Plats</th><th>Montant</th><th>Livreur</th><th>Statut</th><th>Action</th></tr></thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Menu management ── -->
+    <div class="dash-view" id="a-menu">
+      <div class="dash-top">
+        <div><div class="dash-top-title">Gestion du Menu</div><div class="dash-top-sub">Créez, modifiez et désactivez les plats</div></div>
+        <button class="btn-gold" onclick="showToast('Formulaire d\'ajout — connectez un back-end','gold')">Ajouter un plat</button>
+      </div>
+      <div class="section-block">
+        <div id="adminMenuList"></div>
+      </div>
+    </div>
+
+    <!-- ── Users ── -->
+    <div class="dash-view" id="a-users">
+      <div class="dash-top"><div><div class="dash-top-title">Gestion des Utilisateurs</div><div class="dash-top-sub">Clients, livreurs et modération</div></div></div>
+      <div class="section-block">
+        <div class="dash-tabs">
+          <div class="dash-tab on">Clients (248)</div>
+          <div class="dash-tab">Livreurs (6)</div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead><tr><th>Photo</th><th>Nom</th><th>Email</th><th>Commandes</th><th>Statut</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><img class="t-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&q=80" alt=""></td><td><strong>Marie-Claire N.</strong></td><td>client@yes.cm</td><td><strong style="color:var(--GOLD)">27 ⭐</strong></td><td><span class="status-badge s-conf">VIP</span></td><td><button class="btn-edit" onclick="showToast('Profil ouvert')">Voir</button></td></tr>
+              <tr><td><img class="t-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=60&h=60&fit=crop&q=80" alt=""></td><td><strong>Patrick Kameni</strong></td><td>patrick@gmail.com</td><td>21</td><td><span class="status-badge s-conf">VIP</span></td><td><button class="btn-edit" onclick="showToast('Profil ouvert')">Voir</button></td></tr>
+              <tr><td><img class="t-img" src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=60&h=60&fit=crop&q=80" alt=""></td><td>Larissa Bassa</td><td>larissa@email.com</td><td>7</td><td><span class="status-badge s-live">Actif</span></td><td><button class="btn-edit" onclick="showToast('Profil ouvert')">Voir</button> <button class="btn-del" onclick="showToast('Client suspendu','red')">Suspendre</button></td></tr>
+              <tr><td><img class="t-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=60&h=60&fit=crop&q=80" alt=""></td><td>Emmanuel Tamba</td><td>em.tamba@yahoo.fr</td><td>14</td><td><span class="status-badge s-live">Actif</span></td><td><button class="btn-edit" onclick="showToast('Profil ouvert')">Voir</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Comments ── -->
+    <div class="dash-view" id="a-comments">
+      <div class="dash-top"><div><div class="dash-top-title">Modération des Commentaires</div><div class="dash-top-sub">Gérez les avis clients</div></div></div>
+      <div class="section-block">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="padding:20px;border:1px solid var(--GR);border-radius:14px;border-left:4px solid var(--G)">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&q=80" style="width:40px;height:40px;border-radius:50%;object-fit:cover" alt="">
+                <div><div style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px">Marie-Claire N.</div><div style="font-size:12px;color:var(--SL)">Ndolé au Bœuf — 19 Mars 2026</div></div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center"><span style="color:var(--GOLD);font-size:14px">★★★★★</span><span class="status-badge s-conf">Publié</span></div>
+            </div>
+            <div style="font-size:14px;color:var(--SL);font-style:italic">"Incroyable ! Le ndolé était exactement comme celui de ma mère. Livraison en 38 minutes !"</div>
+            <div style="margin-top:12px"><button class="btn-del" onclick="showToast('Commentaire masqué','red')">Masquer</button></div>
+          </div>
+          <div style="padding:20px;border:1px solid var(--GR);border-radius:14px;border-left:4px solid var(--GOLD)">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--G),var(--GOLD));display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;color:#fff;font-size:17px">P</div>
+                <div><div style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px">Patrick K.</div><div style="font-size:12px;color:var(--SL)">Grillades — 18 Mars 2026</div></div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center"><span style="color:var(--GOLD);font-size:14px">★★★★★</span><span class="status-badge s-conf">Publié</span></div>
+            </div>
+            <div style="font-size:14px;color:var(--SL);font-style:italic">"Les grillades sont une tuerie ! La sauce pimentée maison est divine."</div>
+            <div style="margin-top:12px"><button class="btn-del" onclick="showToast('Commentaire masqué','red')">Masquer</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Stock ── -->
+    <div class="dash-view" id="a-stock">
+      <div class="dash-top"><div><div class="dash-top-title">Gestion du Stock</div><div class="dash-top-sub">Disponibilité des plats et ingrédients</div></div></div>
+      <div class="section-block">
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead><tr><th>Plat</th><th>Catégorie</th><th>Stock</th><th>Disponibilité</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ndolé au Bœuf</strong></td><td>Plats africains</td><td>32 portions</td><td><label class="avail-toggle"><div class="toggle on" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;color:var(--G)">Disponible</span></label></td><td><button class="btn-edit" onclick="showToast('Stock mis à jour !')">Modifier</button></td></tr>
+              <tr><td><strong>Poulet DG</strong></td><td>Plats africains</td><td>18 portions</td><td><label class="avail-toggle"><div class="toggle on" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;color:var(--G)">Disponible</span></label></td><td><button class="btn-edit" onclick="showToast('Stock mis à jour !')">Modifier</button></td></tr>
+              <tr><td><strong>Eru au Waterleaf</strong></td><td>Plats africains</td><td>5 portions</td><td><label class="avail-toggle"><div class="toggle on" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;color:var(--GOLD)">Stock faible</span></label></td><td><button class="btn-edit" onclick="showToast('Stock mis à jour !')">Modifier</button></td></tr>
+              <tr><td><strong>Grillades de Porc</strong></td><td>Grillades</td><td>0 portions</td><td><label class="avail-toggle"><div class="toggle" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;color:#c62828">Épuisé</span></label></td><td><button class="btn-edit" onclick="showToast('Stock mis à jour !')">Réapprovisionner</button></td></tr>
+              <tr><td><strong>Jus de Gingembre</strong></td><td>Boissons</td><td>45 unités</td><td><label class="avail-toggle"><div class="toggle on" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;color:var(--G)">Disponible</span></label></td><td><button class="btn-edit" onclick="showToast('Stock mis à jour !')">Modifier</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="../js/data.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

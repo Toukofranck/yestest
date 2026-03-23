@@ -1,0 +1,93 @@
+/* ══════════════════════════════════════════════════════
+   YES AFRICA FAST FOOD — Variables & Reset Global
+══════════════════════════════════════════════════════ */
+:root {
+  --G:    #2E7D32;
+  --GD:   #1B5E20;
+  --GL:   #E8F5E9;
+  --GOLD: #F9A825;
+  --GOLD2:#FF8F00;
+  --W:    #ffffff;
+  --BK:   #212121;
+  --SL:   #546E7A;
+  --GR:   #ECEFF1;
+  --shadow: 0 20px 60px rgba(46,125,50,.14);
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html  { scroll-behavior:smooth; }
+body  { font-family:'Open Sans',sans-serif; color:var(--BK); background:#fff; overflow-x:hidden; }
+img   { display:block; max-width:100%; }
+a     { text-decoration:none; color:inherit; }
+button{ cursor:pointer; border:none; font-family:inherit; }
+input, select, textarea { font-family:inherit; }
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-thumb { background:var(--G); border-radius:3px; }
+
+/* ── Reveal animations ────────────────────────────── */
+.rev   { opacity:0; transform:translateY(36px); transition:all .7s var(--ease); }
+.rev-l { opacity:0; transform:translateX(-36px);transition:all .7s var(--ease); }
+.rev-r { opacity:0; transform:translateX(36px); transition:all .7s var(--ease); }
+.rev.on, .rev-l.on, .rev-r.on { opacity:1; transform:translate(0); }
+
+/* ── Keyframes ────────────────────────────────────── */
+@keyframes pop        { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+@keyframes shine      { 0%,100%{transform:translateX(-100%) rotate(35deg)} 50%{transform:translateX(100%) rotate(35deg)} }
+@keyframes floatHero  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+@keyframes floatCard  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes tick       { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes heroIn     { from{opacity:0;transform:translateY(42px)} to{opacity:1;transform:translateY(0)} }
+@keyframes mIn        { from{opacity:0;transform:scale(.9) translateY(18px)} to{opacity:1;transform:scale(1) translateY(0)} }
+@keyframes bounce     { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes scrollDot  { 0%,100%{opacity:1;top:5px} 100%{opacity:0;top:16px} }
+
+/* ── Typography helpers ───────────────────────────── */
+.sec-tag {
+  display:inline-flex; align-items:center; gap:7px;
+  background:var(--GL); color:var(--G);
+  padding:7px 16px; border-radius:50px;
+  font-size:11.5px; font-weight:700; letter-spacing:1.8px; text-transform:uppercase;
+  margin-bottom:18px;
+}
+.sec-title {
+  font-family:'Poppins',sans-serif; font-weight:800;
+  font-size:clamp(30px,4vw,52px); line-height:1.05;
+  color:var(--GD); margin-bottom:18px;
+}
+.sec-title span { color:var(--GOLD); }
+.sec-sub { font-size:16px; color:var(--SL); line-height:1.7; max-width:540px; }
+
+/* ── Shared buttons ───────────────────────────────── */
+.btn-green {
+  background:linear-gradient(135deg,var(--G),var(--GD));
+  color:#fff; padding:14px 32px; border-radius:50px;
+  font-family:'Poppins',sans-serif; font-weight:700; font-size:15px;
+  display:inline-flex; align-items:center; gap:9px;
+  box-shadow:var(--shadow); transition:all .3s;
+}
+.btn-green:hover { transform:translateY(-3px); box-shadow:0 20px 50px rgba(46,125,50,.35); }
+
+.btn-gold {
+  background:linear-gradient(135deg,var(--GOLD),var(--GOLD2));
+  color:var(--GD); padding:14px 32px; border-radius:50px;
+  font-family:'Poppins',sans-serif; font-weight:700; font-size:15px;
+  display:inline-flex; align-items:center; gap:9px;
+  box-shadow:0 8px 25px rgba(249,168,37,.4); transition:all .3s;
+}
+.btn-gold:hover { transform:translateY(-3px); box-shadow:0 15px 40px rgba(249,168,37,.55); }
+
+/* ── Toast ────────────────────────────────────────── */
+.toast {
+  position:fixed; bottom:28px; right:28px; z-index:9999;
+  background:var(--GD); color:#fff;
+  padding:14px 22px; border-radius:14px;
+  font-family:'Poppins',sans-serif; font-weight:600; font-size:13.5px;
+  box-shadow:0 10px 35px rgba(0,0,0,.3);
+  transform:translateY(90px); opacity:0; transition:all .4s var(--ease);
+  max-width:340px;
+}
+.toast.show  { transform:translateY(0); opacity:1; }
+.toast.gold  { background:var(--GOLD); color:var(--GD); }
+.toast.red   { background:#c62828; }

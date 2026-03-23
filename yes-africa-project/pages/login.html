@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — YES AFRICA FAST FOOD</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,600;1,400&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/login.css">
+</head>
+<body class="login-page">
+
+<div class="login-wrap">
+  <!-- Left visual panel -->
+  <div class="login-left">
+    <div class="ll-content">
+      <div class="ll-logo">
+        <div class="lbox">YES</div>
+        <div><div class="lb">AFRICA FAST FOOD</div><div class="ls">Saveurs d'Afrique</div></div>
+      </div>
+      <div class="ll-title">Bienvenue sur<br>YES AFRICA</div>
+      <div class="ll-sub">Commandez vos plats africains préférés, gérez vos livraisons ou administrez la plateforme.</div>
+      <div class="ll-badges">
+        <div class="ll-badge"><span class="ll-badge-dot"></span>Commandes en temps réel</div>
+        <div class="ll-badge"><span class="ll-badge-dot"></span>Paiement MTN MoMo &amp; Orange Money</div>
+        <div class="ll-badge"><span class="ll-badge-dot"></span>Suivi de livraison intégré</div>
+        <div class="ll-badge"><span class="ll-badge-dot"></span>Fidélité et avantages exclusifs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right login form -->
+  <div class="login-right">
+    <div class="login-form-w">
+      <div class="lf-title">Connexion</div>
+      <div class="lf-sub">Choisissez votre rôle et connectez-vous</div>
+
+      <!-- Role selector -->
+      <div class="role-tabs">
+        <div class="role-tab sel" onclick="selectRole('client',this)">
+          <img class="rt-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&q=80" alt="">
+          <div class="rt-label">Client</div>
+          <div class="rt-hint">Commander</div>
+        </div>
+        <div class="role-tab" onclick="selectRole('livreur',this)">
+          <img class="rt-img" src="https://images.unsplash.com/photo-1566753323558-f4e0952af115?w=80&h=80&fit=crop&q=80" alt="">
+          <div class="rt-label">Livreur</div>
+          <div class="rt-hint">Livraisons</div>
+        </div>
+        <div class="role-tab" onclick="selectRole('admin',this)">
+          <img class="rt-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&fit=crop&q=80" alt="">
+          <div class="rt-label">Administrateur</div>
+          <div class="rt-hint">Gestion</div>
+        </div>
+      </div>
+
+      <div class="demo-creds" id="demoCreds">
+        Identifiants démo — Client :<br>
+        Email : <strong>client@yes.cm</strong><br>
+        Mot de passe : <strong>1234</strong>
+      </div>
+
+      <div class="lf-err" id="loginErr">Email ou mot de passe incorrect.</div>
+      <div class="lf-success" id="loginOk">Connexion réussie ! Redirection en cours...</div>
+
+      <div class="fg">
+        <label>Adresse Email</label>
+        <input type="email" id="loginEmail" placeholder="votre@email.com" value="client@yes.cm">
+      </div>
+      <div class="fg">
+        <label>Mot de passe</label>
+        <input type="password" id="loginPwd" placeholder="••••••••" value="1234">
+      </div>
+      <button class="btn-submit" onclick="doLogin()" style="margin-top:6px">Se connecter</button>
+
+      <div class="divider">ou</div>
+
+      <a href="https://wa.me/237677872292?text=Bonjour%2C%20je%20veux%20commander%20!" class="btn-wa-login" target="_blank">
+        Commander directement par WhatsApp
+      </a>
+
+      <div class="lf-footer" style="margin-top:18px">
+        Pas encore inscrit ? <a href="#">Créer un compte</a>
+        &nbsp;|&nbsp;
+        <a href="../index.html">Retour au site</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/login.js"></script>
+</body>
+</html>
